@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Happy New Year ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #35121c;
+            font-family: "DM Sans", sans-serif;
+        }
+
+        .page {
+            max-width: 480px;
+            min-height: 100vh;
+            margin: auto;
+            padding: 22px 17px 42px;
+            background: linear-gradient(160deg,#873347,#641d2b,#4b1724);
+            overflow: hidden;
+        }
+
+        .top {
+            text-align: center;
+            color: #ffe5d3;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin: 10px 0 25px;
+        }
+
+        .hero {
+            text-align: center;
+            color: #ffe5d3;
+            padding: 25px 5px 35px;
+        }
+
+        .hero h1 {
+            font: 45px "Pacifico", cursive;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            font: 14px/1.8 Georgia,serif;
+        }
+
+        .heart {
+            display: inline-block;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            50% {transform: scale(1.3);}
+        }
+
+        .paper {
+            background: #ffe5d3;
+            padding: 30px 22px;
+            margin-bottom: 24px;
+            border-radius: 5px;
+            box-shadow: 0 12px 30px #260b1480;
+            position: relative;
+        }
+
+        .paper:before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px dashed #c98f7e;
+            pointer-events: none;
+        }
+
+        .section-title {
+            font: 32px "Pacifico", cursive;
+            text-align: center;
+            color: #641d2b;
+            margin-bottom: 8px;
+        }
+
+        .section-sub {
+            text-align: center;
+            font-size: 9px;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+            color: #98616a;
+        }
+
+        .message {
+            font: 15px/1.85 Georgia,serif;
+            text-align: center;
+            color: #4b1722;
+        }
+
+        .signature {
+            text-align: right;
+            font: 22px "Pacifico",cursive;
+            color: #641d2b;
+            margin-top: 20px;
+        }
+
+        .year {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 8px;
+            max-width: 320px;
+            margin: 25px auto;
+        }
+
+        .digit {
+            aspect-ratio: 1;
+            background: linear-gradient(145deg,#9b3b50,#651d2e);
+            border: 1px solid #c77a7e;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            color: #ffe5d3;
+            font-size: 55px;
+            font-weight: 800;
+            box-shadow: 0 6px 0 #481522;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .time {
+            background: #f7cdb9;
+            border-radius: 10px;
+            padding: 10px 7px;
+            min-width: 58px;
+            text-align: center;
+        }
+
+        .time strong {
+            display: block;
+            font-size: 20px;
+            color: #641d2b;
+        }
+
+        .time small {
+            font-size: 8px;
+            letter-spacing: 1px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .tile {
+            background: linear-gradient(145deg,#f8cbb8,#edac9d);
+            border-radius: 12px;
+            padding: 16px 10px;
+            text-align: center;
+            min-height: 100px;
+        }
+
+        .tile .emoji {
+            font-size: 23px;
+            display: block;
+            margin-bottom: 7px;
+        }
+
+        .tile b {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .tile span {
+            font-size: 10px;
+        }
+
+        .full {
+            grid-column: 1/-1;
+        }
+
+        .photo-frame {
+            background: #7d2a3a;
+            padding: 9px;
+            margin: 18px auto;
+            max-width: 310px;
+            transform: rotate(-1deg);
+        }
+
+        .photo {
+            width: 100%;
+            height: 265px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .caption {
+            text-align: center;
+            font: italic 13px Georgia,serif;
+            margin: 12px 0;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px;
+        }
+
+        button {
+            border: none;
+            border-radius: 30px;
+            background: #641d2b;
+            color: #ffe5d3;
+            padding: 12px 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:active {
+            transform: scale(.95);
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #d49b91;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: #641d2b;
+            transform: scale(1.3);
+        }
+
+        .upload {
+            display: block;
+            margin: 15px auto;
+            text-align: center;
+            font-size: 11px;
+            color: #641d2b;
+        }
+
+        .upload input {
+            display: block;
+            margin: 10px auto;
+            max-width: 210px;
+        }
+
+        .promise {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #e3b9a8;
+            font: 14px/1.6 Georgia,serif;
+        }
+
+        .promise b {
+            color: #641d2b;
+            font-size: 20px;
+        }
+
+        .secret {
+            display: none;
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 10px;
+            background: #f6c6b3;
+            font: italic 14px/1.7 Georgia,serif;
+            text-align: center;
+        }
+
+        .secret.show {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            color: #f5d3c3;
+            font-size: 11px;
+            line-height: 1.8;
+            padding: 20px;
+        }
+
+        @media(min-width:600px) {
+            .page {
+                margin: 22px auto;
+                border-radius: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="page">
+
+    <div class="top">
+
+    </div>
+
+    <header class="hero">
+        <p>A NEW CHAPTER BEGINS</p>
+
+        <h1>
+            Happy New Year<br>
+            My Love!
+        </h1>
+
+        <p>
+            One more year, countless memories,
+            and still my favourite person.
+           <span class="heart">♥</span>
+        </p>
+    </header>
+
+    <!-- LOVE LETTER -->
+
+    <section class="paper">
+
+        <h2 class="section-title">A Letter For You</h2>
+
+        <p class="section-sub">
+            —For you my love—
+        </p>
+
+        <p class="message">
+            Before this year begins, I want you to know
+            how special you are to me.
+
+            Thank you for every smile, every little
+            conversation, every moment that made an
+            ordinary day feel beautiful.
+
+            I don't know exactly what the new year
+            will bring, but I hope it brings us more
+            laughter, more memories, more patience,
+            and a thousand reasons to be grateful.
+
+            <br><br>
+
+            No matter how busy life gets, I hope you
+            never forget that you are appreciated,
+            valued, and loved.
+
+            May this year be gentle with your heart
+            and full of beautiful surprises.
+        </p>
+
+        <div class="signature">Always yours Kuchupuchu♡</div>
+
+    </section>
+
+    <!-- NEW YEAR -->
+
+    <section>
+
+        <h2 class="section-title" style="color:#ffe5d3">
+            2027, Here We Come
+        </h2>
+
+        <p class="section-sub" style="color:#f1c7b7">
+            —  OUR NEW MEMORIES —
+        </p>
+
+        <div class="year">
+            <div class="digit">2</div>
+            <div class="digit">0</div>
+            <div class="digit">2</div>
+            <div class="digit">7</div>
+        </div>
+
+        <div class="paper">
+
+            <p class="message">
+                May the next 365 days bring you peace,
+               good news and little moments
+                that make you smile.
+            </p>
+        </div>
+    </section>
+
+    <!-- MEMORIES -->
+
+    <section class="paper">
+
+        <h2 class="section-title">Our Little Wrapped</h2>
+
+        <p class="section-sub">
+            — THE THINGS I WANT TO REMEMBER —
+        </p>
+
+        <div class="grid">
+
+            <div class="tile">
+                <span class="emoji">♥</span>
+                <b>Best Moment</b>
+                <span>Every moment that made us smile</span>
+            </div>
+
+            <div class="tile">
+                <span class="emoji">📸</span>
+                <b>Core Memory</b>
+                <span>3 December &  24 September </span>
+            </div>
+
+            <div class="tile">
+                <span class="emoji">🎶</span>
+                <b>Our Soundtrack</b>
+                <span>Kun faya kun </span>
+            </div>
+
+            <div class="tile">
+                <span class="emoji">🌙</span>
+                <b>Late Night Talks</b>
+                <span>I slept but you cared</span>
+            </div>
+
+            <div class="tile full">
+                <span class="emoji">💌</span>
+                <b>My Wish For Us</b>
+                <span>
+More understanding, laughter,
+kindness and beautiful memories.
+</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+    <section class="paper">
+
+        <h2 class="section-title">Our Highlights</h2>
+
+        <p class="section-sub">
+            — LITTLE MOMENTS, BIG FEELINGS —
+        </p>
+
+        <table width="100%" cellpadding="5">
+            <tr>
+                <td width="50%" align="center">
+                    <img src="3.jpg" width="100%" height="270px" alt="Memory 1">
+                </td>
+
+                <td width="50%" align="center">
+                    <img src="9.jpg" width="100%" height="270px" alt="Memory 2">
+                </td>
+            </tr>
+
+            <tr>
+                <td width="50%" align="center">
+                    <img src="22.jpg" width="100%" alt="Memory 3">
+                </td>
+
+                <td width="50%" align="center">
+                    <img src="35.jpg" width="100%" alt="Memory 4">
+                </td>
+            </tr>
+        </table>
+
+        <p class="caption">
+            Four pictures, countless memories ♥
+        </p>
+
+    </section>
+    <!-- PROMISES -->
+
+    <section class="paper">
+
+        <h2 class="section-title">Little Promises</h2>
+
+        <p class="section-sub">
+            — FOR THE YEAR AHEAD —
+        </p>
+
+        <div class="promise">
+            <b>♡</b>
+            <span>
+To listen with patience and understand
+each other better.
+</span>
+        </div>
+
+        <div class="promise">
+            <b>♡</b>
+            <span>
+To celebrate the small wins,
+not just the big ones.
+</span>
+        </div>
+
+        <div class="promise">
+            <b>♡</b>
+            <span>
+To keep kindness in our words,
+even on difficult days.
+</span>
+        </div>
+
+        <div class="promise">
+            <b>♡</b>
+            <span>
+To make time for laughter
+and new memories.
+</span>
+        </div>
+
+    </section>
+
+    <!-- SECRET MESSAGE -->
+
+    <section class="paper">
+
+        <h2 class="section-title">One Last Thing...</h2>
+
+        <p class="section-sub">
+            — A LITTLE SURPRISE FOR YOU —
+        </p>
+
+        <p class="message">
+            There's something I wanted to tell you.
+            Tap the button when you're ready. 💗
+        </p>
+
+        <div style="text-align:center;margin-top:20px">
+
+            <button onclick="reveal()">
+                OPEN YOUR SECRET NOTE ♥
+            </button>
+
+        </div>
+
+        <div class="secret" id="secret">
+
+            I lOVE YOU SO MUCH JAANUU...Happy New Year<!doctype html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport"
+                      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+                <meta http-equiv="X-UA-Compatible" content="ie=edge">
+                <title>Document</title>
+            </head>
+            <body>
+            
+            </body>
+            </html>❤️
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+
+        Made with love, just for you.<br>
+        May your 2027 sparkle with happiness ✨
+
+    </footer>
+
+</main>
+
+<script>
+
+    // PHOTO GALLERY
+
+    const memories = [
+
+        {
+            src:"https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800",
+            caption:"A memory I want to keep forever ♥"
+        },
+
+        {
+            src:"https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=800",
+            caption:"You make ordinary days feel special."
+        },
+
+        {
+            src:"https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=800",
+            caption:"Here's to more moments together."
+        },
+
+        {
+            src:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=800",
+            caption:"More smiles, more memories, more us."
+        }
+
+    ];
+
+    let index = 0;
+
+    function render() {
+
+        document.getElementById("photo").src =
+            memories[index].src;
+
+        document.getElementById("caption").textContent =
+            memories[index].caption;
+
+        document.getElementById("dots").innerHTML =
+            memories.map((m,i) =>
+
+                `<span class="dot ${i===index?'active':''}"
+onclick="goTo(${i})"></span>`
+
+            ).join("");
+
+    }
+
+    function next() {
+
+        index = (index + 1) % memories.length;
+        render();
+
+    }
+
+    function previous() {
+
+        index = (index - 1 + memories.length) % memories.length;
+        render();
+
+    }
+
+    function goTo(i) {
+
+        index = i;
+        render();
+
+    }
+
+    // SECRET MESSAGE
+
+    function reveal() {
+
+        document.getElementById("secret")
+            .classList.toggle("show");
+
+    }
+
+    // UPLOAD PERSONAL PHOTOS
+
+    document.getElementById("photoUpload")
+        .addEventListener("change", function(e) {
+
+            const files = [...e.target.files]
+                .filter(file => file.type.startsWith("image/"));
+
+            if (!files.length) return;
+
+            memories.splice(
+                0,
+                memories.length,
+                ...files.map(file => ({
+                    src: URL.createObjectURL(file),
+                    caption: file.name
+                }))
+            );
+
+            index = 0;
+            render();
+
+        });
+
+    // NEW YEAR COUNTDOWN
+
+    function updateCountdown() {
+
+        const target = new Date("2027-01-01T00:00:00");
+        let diff = Math.max(0, target - new Date());
+
+        const d = Math.floor(diff / 86400000);
+        diff %= 86400000;
+
+        const h = Math.floor(diff / 3600000);
+        diff %= 3600000;
+
+        const m = Math.floor(diff / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+
+        document.getElementById("days").textContent =
+            String(d).padStart(2,"0");
+
+        document.getElementById("hours").textContent =
+            String(h).padStart(2,"0");
+
+        document.getElementById("minutes").textContent =
+            String(m).padStart(2,"0");
+
+        document.getElementById("seconds").textContent =
+            String(s).padStart(2,"0");
+
+    }
+
+    setInterval(updateCountdown,1000);
+
+    updateCountdown();
+    render();
+
+</script>
+
+</body>
+</html>
